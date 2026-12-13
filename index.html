@@ -848,9 +848,9 @@ function _distKm(a,b){var R=6371,dLa=(b[0]-a[0])*Math.PI/180,dLo=(b[1]-a[1])*Mat
 function arrowsFor(pts,color,everyKm){var out=[],acc=0,next=everyKm/2;for(var i=1;i<pts.length;i++){acc+=_distKm(pts[i-1],pts[i]);if(acc>=next){var a=pts[Math.max(0,i-3)],b=pts[Math.min(pts.length-1,i+3)];var deg=_bearing(a,b);out.push(L.marker(pts[i],{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:'<div style="transform:rotate('+deg+'deg)"><div style="width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:14px solid '+color+';filter:drop-shadow(0 1px 1px rgba(255,255,255,.9)) drop-shadow(0 1px 2px rgba(0,0,0,.45))"></div></div>',iconSize:[14,14],iconAnchor:[7,7]})}));next+=everyKm;}}return out;}
 function safeGroup(arr){try{return L.layerGroup(arr).addTo(map);}catch(e){return L.layerGroup([]);}}
 
-window.__lineGo=line(ROUTES.go,'#0e6b4f',6); var gDay1=safeGroup([window.__lineGo].concat(arrowsFor(ROUTES.go,'#0e6b4f',6)));
-var gDay2=safeGroup([window.__lineDay2=line(ROUTES.day2road,'#d97c06',6),window.__lineHome=line(ROUTES.home,'#c0392b',4,'9 7')].concat(arrowsFor(ROUTES.day2road,'#d97c06',6),arrowsFor(ROUTES.home,'#c0392b',5)));
-var gVill=safeGroup([window.__lineVillages=line(ROUTES.villages,'#2471a3',4,'7 6'),window.__lineViewpoints=line(ROUTES.viewpoints,'#7d3c98',3,'4 5')].concat(arrowsFor(ROUTES.villages,'#2471a3',2.5),arrowsFor(ROUTES.viewpoints,'#7d3c98',1.5)));
+window.__lineGo=line(ROUTES.go,'#0e6b4f',6); var gDay1=safeGroup([window.__lineGo]); var gGoA=safeGroup(arrowsFor(ROUTES.go,'#0e6b4f',6));
+window.__lineDay2=line(ROUTES.day2road,'#d97c06',6); window.__lineHome=line(ROUTES.home,'#c0392b',4,'9 7'); var gDay2=safeGroup([window.__lineDay2,window.__lineHome]); var gRoadA=safeGroup(arrowsFor(ROUTES.day2road,'#d97c06',6)); var gHomeA=safeGroup(arrowsFor(ROUTES.home,'#c0392b',5));
+window.__lineVillages=line(ROUTES.villages,'#2471a3',4,'7 6'); window.__lineViewpoints=line(ROUTES.viewpoints,'#7d3c98',3,'4 5'); var gVill=safeGroup([window.__lineVillages,window.__lineViewpoints]); var gVillagesA=safeGroup(arrowsFor(ROUTES.villages,'#2471a3',2.5)); var gViewsA=safeGroup(arrowsFor(ROUTES.viewpoints,'#7d3c98',1.5)); window.__arrowGroups={go:gGoA,views:gViewsA,vill:gVillagesA};
 function icon(n,cls){return L.divIcon({className:'',html:'<div class="pin '+cls+'">'+n+'</div>',iconSize:[38,38],iconAnchor:[19,19]});}
 var markers={};
 PLACES.forEach(function(p,i){
@@ -867,10 +867,10 @@ PLACES.forEach(function(p,i){
 });
 function fitAll(){ var b=L.latLngBounds(PLACES.map(function(p){return [p[2],p[3]];})); map.fitBounds(b.pad(0.12)); }
 fitAll();
-function toggle(btn,grp){ btn.onclick=function(){ if(map.hasLayer(grp)){map.removeLayer(grp);btn.classList.remove('on');}else{grp.addTo(map);btn.classList.add('on');} }; }
-toggle(document.getElementById('bDay1'),gDay1);
-toggle(document.getElementById('bDay2'),gDay2);
-toggle(document.getElementById('bVill'),gVill);
+function toggle(btn,grps){ if(!Array.isArray(grps))grps=[grps]; btn.onclick=function(){ var on=map.hasLayer(grps[0]); grps.forEach(function(g){try{on?map.removeLayer(g):g.addTo(map);}catch(e){}}); btn.classList.toggle('on',!on); }; }
+toggle(document.getElementById('bDay1'),[gDay1,gGoA]);
+toggle(document.getElementById('bDay2'),[gDay2,gRoadA,gHomeA]);
+toggle(document.getElementById('bVill'),[gVill,gVillagesA,gViewsA]);
 document.getElementById('bFit').onclick=fitAll;
 var satOn=false;
 document.getElementById('bSat').onclick=function(){ var b=this; if(!satOn){map.removeLayer(streets);sat.addTo(map);satOn=true;b.classList.add('on');b.textContent='Street map';}else{map.removeLayer(sat);streets.addTo(map);satOn=false;b.classList.remove('on');b.textContent='Satellite photo';} };
@@ -919,8 +919,8 @@ if(window.innerWidth<900){ document.getElementById('secTips').removeAttribute('o
      if(state.berijam){ map.removeLayer(markers[id]); if(card)card.classList.add('hiddenCard'); }
      else { markers[id].addTo(map); if(card)card.classList.remove('hiddenCard'); }
    });
-   if(state.berijam){ markers['berijam'].addTo(map); berLine.addTo(map); map.removeLayer(gVill); }
-   else { try{map.removeLayer(markers['berijam']);}catch(e){} map.removeLayer(berLine); if(document.getElementById('bVill').classList.contains('on')) gVill.addTo(map); }
+   if(state.berijam){ markers['berijam'].addTo(map); berLine.addTo(map); map.removeLayer(gVill); if(window.__arrowGroups){map.removeLayer(window.__arrowGroups.vill); map.removeLayer(window.__arrowGroups.views);} }
+   else { try{map.removeLayer(markers['berijam']);}catch(e){} map.removeLayer(berLine); if(document.getElementById('bVill').classList.contains('on')){ gVill.addTo(map); if(window.__arrowGroups){window.__arrowGroups.vill.addTo(map); window.__arrowGroups.views.addTo(map);} } }
    extPlaces.forEach(function(p){
      if(state.poondi && !state.berijam){ extMarkers[p[0]].addTo(map); extCards[p[0]].classList.remove('hiddenCard'); }
      else { map.removeLayer(extMarkers[p[0]]); extCards[p[0]].classList.add('hiddenCard'); }
@@ -1002,9 +1002,9 @@ if(window.innerWidth<900){ document.getElementById('secTips').removeAttribute('o
     dList.push(coord('lake'));
     var villageActive=['poombarai','kookal','mannavanur_lake','sheepfarm','poondi'].some(active);
     return [
-      {key:'go', line:window.__lineGo, color:'#0e6b4f', every:6, pts:buildPts(a.map(coord)), count:true, show:true},
-      {key:'views', line:window.__lineViewpoints, color:'#7d3c98', every:1.5, pts:buildPts(b.map(coord)), count:true, show:b.length>0},
-      {key:'vill', line:window.__lineVillages, color:'#2471a3', every:2.5, pts:st.berijam?[]:dList, count:!st.berijam && villageActive, show:!st.berijam && villageActive}
+      {key:'go', ag:window.__arrowGroups?window.__arrowGroups.go:null, line:window.__lineGo, color:'#0e6b4f', every:6, pts:buildPts(a.map(coord)), count:true, show:true},
+      {key:'views', ag:window.__arrowGroups?window.__arrowGroups.views:null, line:window.__lineViewpoints, color:'#7d3c98', every:1.5, pts:buildPts(b.map(coord)), count:true, show:b.length>0},
+      {key:'vill', ag:window.__arrowGroups?window.__arrowGroups.vill:null, line:window.__lineVillages, color:'#2471a3', every:2.5, pts:st.berijam?[]:dList, count:!st.berijam && villageActive, show:!st.berijam && villageActive}
     ];
   }
   function sample(ptsLonLat,step){ var out=[]; for(var i=0;i<ptsLonLat.length;i+=step){ out.push([ptsLonLat[i][1],ptsLonLat[i][0]]); } var last=ptsLonLat[ptsLonLat.length-1]; var tail=[last[1],last[0]]; if(out.length&& (out[out.length-1][0]!=tail[0]||out[out.length-1][1]!=tail[1])) out.push(tail); return out; }
@@ -1017,22 +1017,20 @@ if(window.innerWidth<900){ document.getElementById('secTips').removeAttribute('o
       var url='https://router.project-osrm.org/route/v1/driving/'+leg.pts.map(function(c){return c[0]+','+c[1];}).join(';')+'?overview=full&geometries=geojson';
       return fetch(url).then(function(r){return r.json();}).then(function(j){
         var rt=j && j.routes && j.routes[0]; if(!rt) throw new Error('no route');
-        return {leg:leg, km:rt.distance/1000, pts:rt.geometry.coordinates};
-      });
+        var res={leg:leg, km:rt.distance/1000, pts:rt.geometry.coordinates};
+        if(mySeq!==seq) return res;
+        var sampled=sample(res.pts,3);
+        try{ if(leg.line && leg.line.setLatLngs) leg.line.setLatLngs(sampled); }catch(e){}
+        try{ if(leg.ag && leg.ag.clearLayers) leg.ag.clearLayers(); }catch(e){}
+        if(leg.line && map.hasLayer(leg.line) && leg.ag){ arrowsFor(sampled,leg.color,leg.every).forEach(function(m){ try{leg.ag.addLayer(m);}catch(e){} }); }
+        return res;
+      }).catch(function(){ return {leg:leg, failed:true}; });
     });
     Promise.all(jobs).then(function(results){
       if(mySeq!==seq) return;
+      if(results.some(function(r){return r.failed;})) return;
       var totalKm=FIXED.roadDay2+FIXED.home+(active('pepper')?FIXED.pepper:0);
-      results.forEach(function(res){
-        var leg=res.leg;
-        if(leg.count) totalKm+=res.km;
-        var sampled=sample(res.pts,3);
-        try{ if(leg.line && leg.line.setLatLngs) leg.line.setLatLngs(sampled); }catch(e){}
-        clearArrows(leg.key);
-        var showOnMap = leg.line && map.hasLayer(leg.line);
-        if(showOnMap){ var arr=arrowsFor(sampled,leg.color,leg.every); legArrows[leg.key]=arr; arr.forEach(function(m){ try{m.addTo(map);}catch(e){} }); }
-      });
-      legsDef(); // (visibility of lines themselves is handled by applyAll groups)
+      results.forEach(function(res){ if(res.leg.count) totalKm+=res.km; });
       var km=Math.round(totalKm);
       var st=window.__getState?window.__getState():{halt:false};
       var days=st.halt?4:3;
@@ -1046,7 +1044,7 @@ if(window.innerWidth<900){ document.getElementById('secTips').removeAttribute('o
         e('statDaysKm').textContent=days+' days • '+km+' km total'; e('statLitres').textContent='about '+litres.toFixed(1)+' litres';
         e('statSummary').innerHTML='Total distance: '+km+' km &nbsp;•&nbsp; Rental days: '+days+' &nbsp;•&nbsp; Time at places: about '+Math.floor(placeMins/60)+' hrs '+(placeMins%60)+' mins'; }
       var cn=e('changeNote'); if(cn && cn.textContent.indexOf('another phone')<0) cn.textContent='Route map updated for your choices. Distance and money are calculated from the new route.';
-    }).catch(function(){ /* offline / routing failed: keep the built-in route and fallback money */ });
+    }).catch(function(){});
   }
   window.__scheduleRoutes=function(){ clearTimeout(timer); timer=setTimeout(updateRoutes,250); };
   updateRoutes();
