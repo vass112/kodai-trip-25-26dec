@@ -797,7 +797,7 @@ footer{padding:16px 18px;background:var(--pine);color:#d7ecdf;font-size:14px;tex
 <div class="seg"><button type="button" data-val="off" class="on">Drive home on 26th night</button><button type="button" data-val="on">Stop at Tenkasi (safer)</button></div>
 <p class="note">Stopping adds one rental day, but you get 200 free km more. Total vehicle money becomes less by about ₹500.</p></div>
 <div class="choice-actions"><button type="button" id="undoBtn" disabled>↩ Undo last change</button><button type="button" id="resetBtn">Reset full plan</button></div>
-<button type="button" id="shareBtn" style="width:100%;min-height:52px;border-radius:999px;border:2px solid #0b3d2e;background:#0b3d2e;color:#fff;font-size:16px;font-weight:800;margin-top:10px;cursor:pointer">Copy link with these choices</button><p class="note" id="changeNote">Full plan is shown now. No changes made yet.</p>
+<button type="button" id="shareBtn" style="width:100%;min-height:52px;border-radius:999px;border:2px solid #0b3d2e;background:#0b3d2e;color:#fff;font-size:16px;font-weight:800;margin-top:10px;cursor:pointer">Copy link with these choices</button><button type="button" id="refreshBtn" style="width:100%;min-height:52px;border-radius:999px;border:2px solid #0b3d2e;background:#fff;color:#0b3d2e;font-size:16px;font-weight:800;margin-top:8px;cursor:pointer">Get latest choices from others</button><p class="note" id="changeNote">Full plan is shown now. No changes made yet.</p>
 </div></details>
 <details class="panel" open id="secNight"><summary>24 Dec night — start the journey</summary><div class="panel-body"><p class="lead">We drive at night and rest at Kumily. Then morning we go up to Kodaikanal.</p><div id="list0"></div></div></details>
   <details class="panel" open id="secDay1"><summary>25 Dec — Kodaikanal places</summary><div class="panel-body"><div id="list1"></div></div></details>
@@ -1038,10 +1038,11 @@ if(window.innerWidth<900){ document.getElementById('secTips').removeAttribute('o
 (function(){
  try{
   if(typeof fetch!=='function') return;
-  var ENDPOINT='https://api.restful-api.dev/objects/ff808181a2289a8e01a26f0735cf12c9';
+  var TG_TOKEN='9ffce539d6a72fe7bd66e4678bc0672dffbdb9c3efc3d5836b6e8e7a9d4b', TG_PATH='Kodai-Trip-Choices-12-13';
   var clientId=null;
   try{ clientId=sessionStorage.getItem('kodaiClientId'); if(!clientId){ clientId='c'+Math.random().toString(36).slice(2,10); sessionStorage.setItem('kodaiClientId',clientId); } }catch(e){ clientId='c'+Math.random().toString(36).slice(2,10); }
-  var applyingRemote=false, dirty=false, lastServerTs=0, pushTimer=null;
+  var applyingRemote=false, dirty=false, attempts=0, pushTimer=null, lastSeenKey='';
+  function stateKey(s){ return JSON.stringify({p:!!s.poondi,b:!!s.berijam,h:!!s.halt,r:(s.removed||[]).slice().sort()}); }
   function localState(){
     var st=window.__getState?window.__getState():{poondi:false,berijam:false,halt:false};
     return {poondi:!!st.poondi,berijam:!!st.berijam,halt:!!st.halt,removed:window.__removed?Array.from(window.__removed):[]};
@@ -1053,34 +1054,52 @@ if(window.innerWidth<900){ document.getElementById('secTips').removeAttribute('o
     try{
       var cur=window.__getState(); cur.poondi=!!s.poondi; cur.berijam=!!s.berijam; cur.halt=!!s.halt;
       if(window.__removed){ window.__removed.clear(); (s.removed||[]).forEach(function(x){window.__removed.add(x);}); }
+      lastSeenKey=stateKey(s);
       if(window.__applyAll) window.__applyAll(note||'Updated from another phone/computer. (Shared plan)');
     }finally{ applyingRemote=false; }
+  }
+  function nodeText(n){ if(typeof n==='string') return n; if(n&&n.children) return n.children.map(nodeText).join(''); return (n&&n.text)||''; }
+  function tgGet(){
+    var body=new URLSearchParams(); body.set('path',TG_PATH); body.set('return_content','true');
+    return fetch('https://api.telegra.ph/getPage',{method:'POST',body:body})
+      .then(function(r){return r.json();})
+      .then(function(j){
+        if(!j||!j.ok||!j.result||!j.result.content) return null;
+        for(var i=0;i<j.result.content.length;i++){ var n=j.result.content[i]; if(n.tag==='p'&&n.children){ return JSON.parse(nodeText(n)); } }
+        return null;
+      });
+  }
+  function tgEdit(data){
+    var body=new URLSearchParams();
+    body.set('access_token',TG_TOKEN); body.set('path',TG_PATH); body.set('title','Kodai Trip Choices');
+    body.set('content',JSON.stringify([{tag:'p',children:[JSON.stringify(data)]}]));
+    return fetch('https://api.telegra.ph/editPage',{method:'POST',body:body}).then(function(r){return r.json();});
   }
   function pushNow(){
     if(applyingRemote) return;
     var s=localState();
-    var payload={name:'kodai-trip-25-26dec-state',data:Object.assign({},s,{updatedAt:Date.now(),clientId:clientId})};
+    var data=Object.assign({},s,{updatedAt:Date.now(),clientId:clientId});
     saveLocal(s);
-    fetch(ENDPOINT,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
-      .then(function(r){return r.json();})
-      .then(function(j){ dirty=false; if(j&&j.updatedAt) lastServerTs=j.updatedAt; })
-      .catch(function(){ clearTimeout(pushTimer); pushTimer=setTimeout(pushNow,5000); });
+    tgEdit(data).then(function(j){
+      if(j&&j.ok){ dirty=false; attempts=0; lastSeenKey=stateKey(s); }
+      else throw new Error('edit failed');
+    }).catch(function(){
+      attempts++;
+      if(attempts<=2){ clearTimeout(pushTimer); pushTimer=setTimeout(pushNow,10000); }
+    });
   }
-  function schedulePush(){ if(applyingRemote) return; dirty=true; saveLocal(localState()); clearTimeout(pushTimer); pushTimer=setTimeout(pushNow,600); }
+  function schedulePush(){ if(applyingRemote) return; dirty=true; attempts=0; saveLocal(localState()); clearTimeout(pushTimer); pushTimer=setTimeout(pushNow,600); }
   document.addEventListener('click',function(e){
     var t=e.target;
     if(t.closest && (t.closest('.choice')||t.closest('.removePlace')||t.id==='undoBtn'||t.id==='resetBtn')) schedulePush();
   },true);
   function pull(){
     if(dirty) return Promise.resolve();
-    return fetch(ENDPOINT).then(function(r){return r.ok?r.json():null;}).then(function(j){
-      if(!j||!j.data) return;
-      var serverTs=j.updatedAt||0;
-      if(j.data.clientId===clientId){ if(serverTs)lastServerTs=Math.max(lastServerTs,serverTs); return; }
-      if(serverTs && serverTs>lastServerTs){
-        applyState(j.data,'Updated from another phone/computer. (Shared plan)');
-        lastServerTs=serverTs; saveLocal(j.data);
-      }
+    return tgGet().then(function(d){
+      if(!d) return;
+      if(stateKey(d)===lastSeenKey) return;
+      applyState(d,'Updated from another phone/computer. (Shared plan)');
+      saveLocal(d);
     }).catch(function(){});
   }
   window.__syncPull=pull;
@@ -1096,7 +1115,6 @@ if(window.innerWidth<900){ document.getElementById('secTips').removeAttribute('o
     if(saved){ applyState(saved,'Your saved choices on this phone.'); dirty=true; schedulePush(); }
   }
   pull();
-  setInterval(pull,15000);
   var shareBtn=document.getElementById('shareBtn');
   if(shareBtn){ shareBtn.addEventListener('click',function(){
     var s=localState(); s.updatedAt=Date.now();
@@ -1105,6 +1123,12 @@ if(window.innerWidth<900){ document.getElementById('secTips').removeAttribute('o
     var done=function(){ var cn=document.getElementById('changeNote'); if(cn)cn.textContent='Link copied! Send this link to others — they will see the same choices.'; };
     if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done,function(){ prompt('Copy this link:',url); }); }
     else{ prompt('Copy this link:',url); }
+  }); }
+  var refreshBtn=document.getElementById('refreshBtn');
+  if(refreshBtn){ refreshBtn.addEventListener('click',function(){
+    var cn=document.getElementById('changeNote'); if(cn)cn.textContent='Getting latest choices…';
+    if(dirty){ pushNow(); if(cn)cn.textContent='Saving your change first… tap again in a few seconds to get their changes.'; return; }
+    pull();
   }); }
  }catch(e){}
 })();
