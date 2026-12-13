@@ -11,6 +11,27 @@
 
 ---
 
+## What is included / not included — simple list
+
+### ✓ YES — included in this plan
+
+- **Car:** Innova for the full trip — leave home Dec 24 night 9:00, return Dec 26 night.
+- **Places on Dec 25:** Silver Cascade Falls, Green Valley, Pillar Rocks, Guna viewpoint, Moir Point, Bryant Park, Coaker's Walk, Kodai Lake, Kurinji Temple & Park.
+- **Places on Dec 26:** Poombarai village, Kookal Lake, Mannavanur Lake, Sheep Farm, Meenakshi Temple (Madurai, evening), Tenkasi (night stop point).
+- **Vehicle money calculation:** car rent, extra km charge, diesel, toll and parking — about ₹16,481 in total (see table below).
+
+### ✗ NO — not included (pay separately)
+
+- Room / stay money
+- Food, tea and snacks money
+- Entry tickets at places
+- Boating and special darshan tickets
+- Berijam Lake local taxi + permission money (extra place, only if you choose it)
+- Shopping and personal things
+- Driver money, if the car owner sends a driver — ask the owner (not counted here)
+
+---
+
 ## ⚠️ Confirm before departure
 
 1. **Seating:** 7 travellers + driver = 8 people, so the Innova must be the **8-seater bench layout**. The 7-seater captain-seat version carries only 6 passengers + driver.
