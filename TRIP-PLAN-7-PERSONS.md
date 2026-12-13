@@ -4,7 +4,7 @@
 **Start:** Puravikkal Colony, Thamarakulam, Mavelikkara — 9.152547, 76.614430
 **Route:** Home → Kumily → Theni → Kodaikanal → Madurai → Tenkasi → home
 **Vehicle:** 2015 Toyota Innova (diesel), rental ₹1,500/day · 200 km/day included · extra km ₹10/km · mileage ~10 km/L
-**Distance:** ~856 km core plan (Day 1 incl. night drive: Home→Kodai ~341 km · Day 2: ~515 km)
+**Distance:** ~861 km core plan (Day 1 incl. night drive: Home→Kodai ~329 km · Day 2: ~532 km)
 
 > This document covers **transportation expenses only**. Hotel, food, entry tickets and other personal costs are excluded throughout.
 > Interactive map (collapsible sidebar panels): `Kodaikanal-Trip-Map.html` · http://localhost:8765/Kodaikanal-Trip-Map.html
@@ -18,7 +18,7 @@
 - **Car:** Innova for the full trip — leave home Dec 24 night 9:00, return Dec 26 night.
 - **Places on Dec 25:** Silver Cascade Falls, Green Valley, Pillar Rocks, Guna viewpoint, Moir Point, Bryant Park, Coaker's Walk, Kodai Lake, Pepper Falls (Pallangi).
 - **Places on Dec 26:** Poombarai village, Kookal Lake, Mannavanur Lake, Sheep Farm, Poondi village, Meenakshi Temple (Madurai, evening), Tenkasi (night stop point).
-- **Vehicle money calculation:** car rent, extra km charge, diesel, toll and parking — about ₹17,491 in total (see table below).
+- **Vehicle money calculation:** car rent, extra km charge, diesel, toll and parking — about ₹17,592 in total (see table below).
 
 ### ✗ NO — not included (pay separately)
 
@@ -42,6 +42,8 @@ Open the map and tap **“Your choices — tap to change”**:
 
 Coloured **direction arrows** are drawn along every route line on the map (green = going to Kodai, orange = Kodai to Madurai/Tenkasi, red dashes = Tenkasi to home, blue = village loop), so the travel order is visible at a glance.
 
+Removing **Madurai Temple** also reroutes the road: Kodai → Batlagundu → Usilampatti bypass → Thirumangalam → Rajapalayam → Tenkasi (saves about 30 km vs going through Madurai city).
+
 Every place card also has a **Remove this place** button, with **Bring back** to revert it. **Undo last change** and **Reset full plan** buttons restore earlier decisions. Distance, rental days, diesel litres and vehicle money in the “Vehicle money only” section update automatically with every change.
 
 ---
@@ -56,21 +58,21 @@ Every place card also has a **Remove this place** button, with **Bring back** to
 
 ## Transportation expenses only — 7 persons, group total
 
-Diesel planning rate ₹102/L (TN ~₹101.12/L, Kerala ~₹103.42–103.76/L, Dec 2026 listings). At ~10 km/L: 856 km = 85.6 L ≈ ₹8,731.
+Diesel planning rate ₹102/L (TN ~₹101.12/L, Kerala ~₹103.42–103.76/L, Dec 2026 listings). At ~10 km/L: 861 km = 86.1 L ≈ ₹8,782.
 
 | Head | Return night 26 Dec (3 rental days) | Safer: halt Tenkasi, return 27 Dec (4 rental days) |
 |---|---:|---:|
 | Base rent | 3 × ₹1,500 = ₹4,500 | 4 × ₹1,500 = ₹6,000 |
-| Extra km | (856 − 600) × ₹10 = ₹2,560 | (856 − 800) × ₹10 = ₹560 |
-| **Rent + extra-km** | **₹7,060** | **₹6,560** |
-| Diesel @10 km/L, ₹102/L (85.6 L) | ₹8,731 | ₹8,731 |
+| Extra km | (861 − 600) × ₹10 = ₹2,610 | (861 − 800) × ₹10 = ₹610 |
+| **Rent + extra-km** | **₹7,110** | **₹6,610** |
+| Diesel @10 km/L, ₹102/L (86.1 L) | ₹8,782 | ₹8,782 |
 | Toll allowance (FASTag, all NH legs) | ₹1,200 | ₹1,200 |
 | Parking allowance | ₹500 | ₹500 |
-| **Transportation total** | **≈ ₹17,491** | **≈ ₹16,991** |
+| **Transportation total** | **≈ ₹17,592** | **≈ ₹17,092** |
 
-Sensitivity (diesel): @9 km/L fuel ≈ ₹9,701 (+₹970) · @11 km/L ≈ ₹7,939 (−₹792). Adding Kilavarai (+13 km, 869 km, return 26th): rent+extra ₹7,190 (3 days) + diesel ₹8,864 ≈ ₹18,754 including tolls/parking allowance.
+Sensitivity (diesel): @9 km/L fuel ≈ ₹9,758 (+₹976) · @11 km/L ≈ ₹7,984 (−₹798). Adding Kilavarai (+13 km, 874 km, return 26th): rent+extra ₹7,240 (3 days) + diesel ₹8,915 ≈ ₹17,855 including tolls/parking allowance.
 
-**Fuel plan (10 km/L):** 24th night Home→Theni ~181 km ≈ 18 L · 25th Theni→Kodai + local ~102 km ≈ 10 L · 26th villages→Madurai→Tenkasi→home ~523 km ≈ 52 L. Day-2 distance needs a near-full tank: **fill at Kodaikanal (morning), Batlagundu/Madurai (afternoon), Rajapalayam (evening)**. Top up at Theni before the ghat on Day 1.
+**Fuel plan (10 km/L):** 24th night Home→Theni ~181 km ≈ 18 L · 25th Theni→Kodai + local (viewpoints, Pepper Falls) ~161 km ≈ 16 L · 26th villages→Madurai→Tenkasi→home ~532 km ≈ 53 L. Day-2 distance needs a near-full tank: **fill at Kodaikanal (morning), Batlagundu/Madurai (afternoon), Rajapalayam (evening)**. Top up at Theni before the ghat on Day 1.
 
 ---
 
@@ -88,7 +90,7 @@ Sensitivity (diesel): @9 km/L fuel ≈ ₹9,701 (+₹970) · @11 km/L ≈ ₹7,9
 | ~05:15 | Theni: **diesel top-up (full tank)**, restroom/tea break 30 min |
 | ~05:45 | Start Kodai ghat road in dawn light (mist possible — slow, fog lamps as needed) |
 
-### Day 1 — Fri 25 Dec · Arrive Kodaikanal + full town day · ~102 km local
+### Day 1 — Fri 25 Dec · Arrive Kodaikanal + full town day · ~161 km local+viewpoints
 
 | Time | Plan |
 |---|---|
@@ -103,7 +105,7 @@ Sensitivity (diesel): @9 km/L fuel ≈ ₹9,701 (+₹970) · @11 km/L ≈ ₹7,9
 
 *If the night drive slips by >1 hr, drop Bryant Park or Guna viewpoint — protect the 26 Dec hard deadline below.*
 
-### Day 2 — Sat 26 Dec · Villages → Madurai → Tenkasi → home · 523 km · **leave Kodai town by 11:30**
+### Day 2 — Sat 26 Dec · Villages → Madurai → Tenkasi → home · 532 km · **leave Kodai town by 11:30**
 
 | Time | Plan |
 |---|---|
