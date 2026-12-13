@@ -32,6 +32,18 @@
 
 ---
 
+## Choices you can change on the map
+
+Open the map and tap **“Your choices — tap to change”**:
+
+- **Poondi & Kilavarai extra villages:** Include (+44 km) or Remove (default).
+- **Berijam or villages:** Keep village farms (default), or Go Berijam instead (your car skips the 70 km village loop; Berijam local taxi money is separate).
+- **After Tenkasi:** Drive home on 26th night (default, 3 rental days), or Stop at Tenkasi (safer, 4 rental days — vehicle total becomes ~₹500 less).
+
+Every place card also has a **Remove this place** button, with **Bring back** to revert it. **Undo last change** and **Reset full plan** buttons restore earlier decisions. Distance, rental days, diesel litres and vehicle money in the “Vehicle money only” section update automatically with every change.
+
+---
+
 ## ⚠️ Confirm before departure
 
 1. **Seating:** 7 travellers + driver = 8 people, so the Innova must be the **8-seater bench layout**. The 7-seater captain-seat version carries only 6 passengers + driver.
