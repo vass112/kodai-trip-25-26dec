@@ -40,6 +40,8 @@ Open the map and tap **“Your choices — tap to change”**:
 - **Berijam or villages:** Keep village farms (default), or Go Berijam instead (your car skips the 101 km village loop incl. Poondi; Berijam local taxi money is separate).
 - **After Tenkasi:** Drive home on 26th night (default, 3 rental days), or Stop at Tenkasi (safer, 4 rental days — vehicle total becomes ~₹500 less).
 
+Coloured **direction arrows** are drawn along every route line on the map (green = going to Kodai, orange = Kodai to Madurai/Tenkasi, red dashes = Tenkasi to home, blue = village loop), so the travel order is visible at a glance.
+
 Every place card also has a **Remove this place** button, with **Bring back** to revert it. **Undo last change** and **Reset full plan** buttons restore earlier decisions. Distance, rental days, diesel litres and vehicle money in the “Vehicle money only” section update automatically with every change.
 
 ---
