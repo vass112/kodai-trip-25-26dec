@@ -797,7 +797,7 @@ footer{padding:16px 18px;background:var(--pine);color:#d7ecdf;font-size:14px;tex
 <div class="seg"><button type="button" data-val="off" class="on">Drive home on 26th night</button><button type="button" data-val="on">Stop at Tenkasi (safer)</button></div>
 <p class="note">Stopping adds one rental day, but you get 200 free km more. Total vehicle money becomes less by about ₹500.</p></div>
 <div class="choice-actions"><button type="button" id="undoBtn" disabled>↩ Undo last change</button><button type="button" id="resetBtn">Reset full plan</button></div>
-<p class="note" id="changeNote">Full plan is shown now. No changes made yet.</p>
+<button type="button" id="shareBtn" style="width:100%;min-height:52px;border-radius:999px;border:2px solid #0b3d2e;background:#0b3d2e;color:#fff;font-size:16px;font-weight:800;margin-top:10px;cursor:pointer">Copy link with these choices</button><p class="note" id="changeNote">Full plan is shown now. No changes made yet.</p>
 </div></details>
 <details class="panel" open id="secNight"><summary>24 Dec night — start the journey</summary><div class="panel-body"><p class="lead">We drive at night and rest at Kumily. Then morning we go up to Kodaikanal.</p><div id="list0"></div></div></details>
   <details class="panel" open id="secDay1"><summary>25 Dec — Kodaikanal places</summary><div class="panel-body"><div id="list1"></div></div></details>
@@ -848,9 +848,9 @@ function _distKm(a,b){var R=6371,dLa=(b[0]-a[0])*Math.PI/180,dLo=(b[1]-a[1])*Mat
 function arrowsFor(pts,color,everyKm){var out=[],acc=0,next=everyKm/2;for(var i=1;i<pts.length;i++){acc+=_distKm(pts[i-1],pts[i]);if(acc>=next){var a=pts[Math.max(0,i-3)],b=pts[Math.min(pts.length-1,i+3)];var deg=_bearing(a,b);out.push(L.marker(pts[i],{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:'<div style="transform:rotate('+deg+'deg)"><div style="width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:14px solid '+color+';filter:drop-shadow(0 1px 1px rgba(255,255,255,.9)) drop-shadow(0 1px 2px rgba(0,0,0,.45))"></div></div>',iconSize:[14,14],iconAnchor:[7,7]})}));next+=everyKm;}}return out;}
 function safeGroup(arr){try{return L.layerGroup(arr).addTo(map);}catch(e){return L.layerGroup([]);}}
 
-var gDay1=safeGroup([line(ROUTES.go,'#0e6b4f',6)].concat(arrowsFor(ROUTES.go,'#0e6b4f',6)));
-var gDay2=safeGroup([line(ROUTES.day2road,'#d97c06',6),line(ROUTES.home,'#c0392b',4,'9 7')].concat(arrowsFor(ROUTES.day2road,'#d97c06',6),arrowsFor(ROUTES.home,'#c0392b',5)));
-var gVill=safeGroup([line(ROUTES.villages,'#2471a3',4,'7 6'),line(ROUTES.viewpoints,'#7d3c98',3,'4 5')].concat(arrowsFor(ROUTES.villages,'#2471a3',2.5),arrowsFor(ROUTES.viewpoints,'#7d3c98',1.5)));
+window.__lineGo=line(ROUTES.go,'#0e6b4f',6); var gDay1=safeGroup([window.__lineGo].concat(arrowsFor(ROUTES.go,'#0e6b4f',6)));
+var gDay2=safeGroup([window.__lineDay2=line(ROUTES.day2road,'#d97c06',6),window.__lineHome=line(ROUTES.home,'#c0392b',4,'9 7')].concat(arrowsFor(ROUTES.day2road,'#d97c06',6),arrowsFor(ROUTES.home,'#c0392b',5)));
+var gVill=safeGroup([window.__lineVillages=line(ROUTES.villages,'#2471a3',4,'7 6'),window.__lineViewpoints=line(ROUTES.viewpoints,'#7d3c98',3,'4 5')].concat(arrowsFor(ROUTES.villages,'#2471a3',2.5),arrowsFor(ROUTES.viewpoints,'#7d3c98',1.5)));
 function icon(n,cls){return L.divIcon({className:'',html:'<div class="pin '+cls+'">'+n+'</div>',iconSize:[38,38],iconAnchor:[19,19]});}
 var markers={};
 PLACES.forEach(function(p,i){
@@ -925,7 +925,7 @@ if(window.innerWidth<900){ document.getElementById('secTips').removeAttribute('o
      if(state.poondi && !state.berijam){ extMarkers[p[0]].addTo(map); extCards[p[0]].classList.remove('hiddenCard'); }
      else { map.removeLayer(extMarkers[p[0]]); extCards[p[0]].classList.add('hiddenCard'); }
    });
-   if(state.poondi && !state.berijam) extLine.addTo(map); else map.removeLayer(extLine);
+   map.removeLayer(extLine); try{if(window.__lineHome)window.__lineHome.setStyle(state.halt?{color:'#888888',dashArray:'3 8'}:{color:'#c0392b',dashArray:'9 7'});}catch(e){}
    if(removed.has('pepper')) map.removeLayer(pepperLine); else pepperLine.addTo(map);
    // removed places
    var removedKm=0, removedMins=0;
@@ -946,7 +946,7 @@ if(window.innerWidth<900){ document.getElementById('secTips').removeAttribute('o
      e('statDaysKm').textContent=days+' days • '+km+' km total'; e('statLitres').textContent='about '+litres.toFixed(1)+' litres';
      e('statSummary').innerHTML='Total distance: '+km+' km &nbsp;•&nbsp; Rental days: '+days+' &nbsp;•&nbsp; Time at places: about '+hrs+' hrs '+mins+' mins'; }
    if(note) e('changeNote').textContent=note;
-   syncButtons();
+   syncButtons(); if(window.__scheduleRoutes)window.__scheduleRoutes();
  }
  function pushHist(){ history.push(snapshot()); if(history.length>30)history.shift(); }
  document.querySelectorAll('.choice .seg button').forEach(function(b){
@@ -967,10 +967,169 @@ if(window.innerWidth<900){ document.getElementById('secTips').removeAttribute('o
    pushHist(); state={poondi:false,berijam:false,halt:false}; removed.clear();
    applyAll('Reset done. Full original plan is back.');
  });
- window.__pushHist=pushHist; window.__applyAll=applyAll;
+ window.__pushHist=pushHist; window.__applyAll=applyAll; window.__getState=function(){return state;};
  // start: Berijam pin is OFF in the full plan
  map.removeLayer(markers['berijam']);
  applyAll('');
+})();
+</script>
+
+<script>
+(function(){
+ try{
+  var byId={}; PLACES.forEach(function(p){byId[p[0]]=p;});
+  var removedRef=function(){return window.__removed||new Set();};
+  var seq=0, timer=null, updating=false;
+  var FIXED={pepper:22.5, roadDay2:285.0, home:129.2};
+  var legArrows={};
+  function coord(id){ var p=byId[id]; return p?[p[3],p[2]]:null; } // [lon,lat] for OSRM, places are [lat,lon] at [2],[3]
+  function seqPts(ids){ var out=[]; ids.forEach(function(id){ if(id==='lake'){out.push(coord('lake'));} }); return out; }
+  function buildPts(list){ var out=[]; list.forEach(function(c){ if(c) out.push(c); }); return out; }
+  function active(id){ return !removedRef().has(id); }
+  function legsDef(){
+    var st=window.__getState?window.__getState():{poondi:false,berijam:false,halt:false};
+    var rem=removedRef();
+    var a=['start','kumily','theni','silver','lake'].filter(function(id){return id=='lake'||active(id);});
+    var views=['greenvalley','pillar','guna','moir'].filter(active);
+    var b=views.length?['lake'].concat(views,['lake']):[];
+    var dIds=['lake','poombarai','kookal','mannavanur_lake','sheepfarm','poondi'].filter(function(id){return id=='lake'||active(id);});
+    if(st.poondi) dIds.splice(dIds.length-1,0); // placeholder, kilavarai inserted below before final lake
+    if(st.poondi){ dIds = dIds.slice(0,-1).concat([[77.3130119,10.2119131],['lake']].map(function(x){return Array.isArray(x)?x:null;})); }
+    // build D explicitly for clarity
+    var dList=[coord('lake')];
+    ['poombarai','kookal','mannavanur_lake','sheepfarm','poondi'].forEach(function(id){ if(active(id)) dList.push(coord(id)); });
+    if(st.poondi) dList.push([77.3130119,10.2119131]);
+    dList.push(coord('lake'));
+    var villageActive=['poombarai','kookal','mannavanur_lake','sheepfarm','poondi'].some(active);
+    return [
+      {key:'go', line:window.__lineGo, color:'#0e6b4f', every:6, pts:buildPts(a.map(coord)), count:true, show:true},
+      {key:'views', line:window.__lineViewpoints, color:'#7d3c98', every:1.5, pts:buildPts(b.map(coord)), count:true, show:b.length>0},
+      {key:'vill', line:window.__lineVillages, color:'#2471a3', every:2.5, pts:st.berijam?[]:dList, count:!st.berijam && villageActive, show:!st.berijam && villageActive}
+    ];
+  }
+  function sample(ptsLonLat,step){ var out=[]; for(var i=0;i<ptsLonLat.length;i+=step){ out.push([ptsLonLat[i][1],ptsLonLat[i][0]]); } var last=ptsLonLat[ptsLonLat.length-1]; var tail=[last[1],last[0]]; if(out.length&& (out[out.length-1][0]!=tail[0]||out[out.length-1][1]!=tail[1])) out.push(tail); return out; }
+  function clearArrows(key){ (legArrows[key]||[]).forEach(function(m){ try{map.removeLayer(m);}catch(e){} }); legArrows[key]=[]; }
+  function updateRoutes(){
+    if(typeof fetch!=='function') return;
+    var mySeq=++seq;
+    var legs=legsDef().filter(function(l){return l.pts.length>=2;});
+    var jobs=legs.map(function(leg){
+      var url='https://router.project-osrm.org/route/v1/driving/'+leg.pts.map(function(c){return c[0]+','+c[1];}).join(';')+'?overview=full&geometries=geojson';
+      return fetch(url).then(function(r){return r.json();}).then(function(j){
+        var rt=j && j.routes && j.routes[0]; if(!rt) throw new Error('no route');
+        return {leg:leg, km:rt.distance/1000, pts:rt.geometry.coordinates};
+      });
+    });
+    Promise.all(jobs).then(function(results){
+      if(mySeq!==seq) return;
+      var totalKm=FIXED.roadDay2+FIXED.home+(active('pepper')?FIXED.pepper:0);
+      results.forEach(function(res){
+        var leg=res.leg;
+        if(leg.count) totalKm+=res.km;
+        var sampled=sample(res.pts,3);
+        try{ if(leg.line && leg.line.setLatLngs) leg.line.setLatLngs(sampled); }catch(e){}
+        clearArrows(leg.key);
+        var showOnMap = leg.line && map.hasLayer(leg.line);
+        if(showOnMap){ var arr=arrowsFor(sampled,leg.color,leg.every); legArrows[leg.key]=arr; arr.forEach(function(m){ try{m.addTo(map);}catch(e){} }); }
+      });
+      legsDef(); // (visibility of lines themselves is handled by applyAll groups)
+      var km=Math.round(totalKm);
+      var st=window.__getState?window.__getState():{halt:false};
+      var days=st.halt?4:3;
+      var rent=days*1500+Math.max(0,km-days*200)*10;
+      var litres=km/10, diesel=Math.round(litres*102), total=rent+diesel+1700;
+      var e=function(id){return document.getElementById(id);};
+      var rem=removedRef(); var placeMins=0;
+      var VILL=['poombarai','kookal','mannavanur_lake','sheepfarm'];
+      PLACES.forEach(function(p){ if(!rem.has(p[0]) && !(st.berijam&&VILL.indexOf(p[0])>-1)){ var m=String(p[6]).toLowerCase(); var h=m.match(/(\d+)\s*hour/),mi=m.match(/(\d+)\s*min/); if(h)placeMins+=parseInt(h[1])*60; if(mi)placeMins+=parseInt(mi[1]); if(!h&&!mi&&m.indexOf('half day')>-1)placeMins+=240; }});
+      if(e('statRent')){ e('statRent').textContent='₹'+rent.toLocaleString('en-IN'); e('statDiesel').textContent='₹'+diesel.toLocaleString('en-IN'); e('statTotal').textContent='₹'+total.toLocaleString('en-IN');
+        e('statDaysKm').textContent=days+' days • '+km+' km total'; e('statLitres').textContent='about '+litres.toFixed(1)+' litres';
+        e('statSummary').innerHTML='Total distance: '+km+' km &nbsp;•&nbsp; Rental days: '+days+' &nbsp;•&nbsp; Time at places: about '+Math.floor(placeMins/60)+' hrs '+(placeMins%60)+' mins'; }
+      var cn=e('changeNote'); if(cn && cn.textContent.indexOf('another phone')<0) cn.textContent='Route map updated for your choices. Distance and money are calculated from the new route.';
+    }).catch(function(){ /* offline / routing failed: keep the built-in route and fallback money */ });
+  }
+  window.__scheduleRoutes=function(){ clearTimeout(timer); timer=setTimeout(updateRoutes,250); };
+  updateRoutes();
+ }catch(e){ /* route updating is optional: fallback route + money stay in place */ }
+})();
+</script>
+
+<script>
+(function(){
+ try{
+  if(typeof fetch!=='function') return;
+  var ENDPOINT='https://api.restful-api.dev/objects/ff808181a2289a8e01a26f0735cf12c9';
+  var clientId=null;
+  try{ clientId=sessionStorage.getItem('kodaiClientId'); if(!clientId){ clientId='c'+Math.random().toString(36).slice(2,10); sessionStorage.setItem('kodaiClientId',clientId); } }catch(e){ clientId='c'+Math.random().toString(36).slice(2,10); }
+  var applyingRemote=false, lastUpdated=0, localChangedAt=0, pushTimer=null;
+  function localState(){
+    var st=window.__getState?window.__getState():{poondi:false,berijam:false,halt:false};
+    return {poondi:!!st.poondi,berijam:!!st.berijam,halt:!!st.halt,removed:window.__removed?Array.from(window.__removed):[]};
+  }
+  function saveLocal(s,ts){ try{localStorage.setItem('kodaiTripStateV1',JSON.stringify(Object.assign({},s,{updatedAt:ts||Date.now()})));}catch(e){} }
+  function applyState(s,note){
+    if(!s||!window.__getState) return;
+    applyingRemote=true;
+    try{
+      var cur=window.__getState(); cur.poondi=!!s.poondi; cur.berijam=!!s.berijam; cur.halt=!!s.halt;
+      if(window.__removed){ window.__removed.clear(); (s.removed||[]).forEach(function(x){window.__removed.add(x);}); }
+      if(window.__applyAll) window.__applyAll(note||'Updated from another phone/computer. (Shared plan)');
+    }finally{ applyingRemote=false; }
+  }
+  function pushNow(){
+    if(applyingRemote) return;
+    var s=localState(); var ts=Date.now();
+    var payload={name:'kodai-trip-25-26dec-state',data:Object.assign({},s,{updatedAt:ts,clientId:clientId})};
+    saveLocal(s,ts);
+    fetch(ENDPOINT,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){return r.json();})
+      .then(function(j){ if(j&&j.data&&j.data.updatedAt) lastUpdated=j.data.updatedAt; })
+      .catch(function(){});
+  }
+  function schedulePush(){ if(applyingRemote) return; localChangedAt=Date.now(); clearTimeout(pushTimer); pushTimer=setTimeout(pushNow,600); }
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(t.closest && (t.closest('.choice')||t.closest('.removePlace')||t.id==='undoBtn'||t.id==='resetBtn')) schedulePush();
+  },true);
+  function pull(){
+    return fetch(ENDPOINT).then(function(r){return r.ok?r.json():null;}).then(function(j){
+      if(!j||!j.data) return;
+      var d=j.data;
+      if(d.clientId===clientId){ lastUpdated=Math.max(lastUpdated,d.updatedAt||0); return; }
+      if((d.updatedAt||0)>lastUpdated && (d.updatedAt||0)>localChangedAt){
+        applyState(d,'Updated from another phone/computer. (Shared plan)');
+        lastUpdated=d.updatedAt||0; saveLocal(d,lastUpdated);
+      }
+    }).catch(function(){});
+  }
+  window.__syncPull=pull;
+  // 1) choices in the link itself (#s=...) win first
+  var hashState=null;
+  try{
+    var m=location.hash.match(/#s=([A-Za-z0-9%_-]+)/);
+    if(m){ hashState=JSON.parse(atob(decodeURIComponent(m[1]).replace(/-/g,'+').replace(/_/g,'/'))); }
+  }catch(e){}
+  if(hashState){ applyState(hashState,'Choices loaded from the shared link.'); lastUpdated=hashState.updatedAt||0; localChangedAt=Date.now(); schedulePush(); }
+  else{
+    // 2) choices saved on this device
+    try{
+      var saved=JSON.parse(localStorage.getItem('kodaiTripStateV1')||'null');
+      if(saved){ applyState(saved,'Your saved choices on this phone.'); lastUpdated=saved.updatedAt||0; localChangedAt=saved.updatedAt||0; }
+    }catch(e){}
+  }
+  // 3) shared online state (single source of truth) + polling
+  pull();
+  setInterval(pull,15000);
+  var shareBtn=document.getElementById('shareBtn');
+  if(shareBtn){ shareBtn.addEventListener('click',function(){
+    var s=localState(); s.updatedAt=Date.now();
+    var enc=btoa(JSON.stringify(s)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    var url=location.href.split('#')[0]+'#s='+enc;
+    var done=function(){ var cn=document.getElementById('changeNote'); if(cn)cn.textContent='Link copied! Send this link to others — they will see the same choices.'; };
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done,function(){ prompt('Copy this link:',url); }); }
+    else{ prompt('Copy this link:',url); }
+  }); }
+ }catch(e){}
 })();
 </script>
 </body></html>
