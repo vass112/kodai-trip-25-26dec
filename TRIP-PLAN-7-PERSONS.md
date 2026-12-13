@@ -4,7 +4,7 @@
 **Start:** Puravikkal Colony, Thamarakulam, Mavelikkara — 9.152547, 76.614430
 **Route:** Home → Kumily → Theni → Kodaikanal → Madurai → Tenkasi → home
 **Vehicle:** 2015 Toyota Innova (diesel), rental ₹1,500/day · 200 km/day included · extra km ₹10/km · mileage ~10 km/L
-**Distance:** ~806 km core plan (Day 1 incl. night drive: Home→Kodai 283 km · Day 2: 523 km)
+**Distance:** ~856 km core plan (Day 1 incl. night drive: Home→Kodai ~341 km · Day 2: ~515 km)
 
 > This document covers **transportation expenses only**. Hotel, food, entry tickets and other personal costs are excluded throughout.
 > Interactive map (collapsible sidebar panels): `Kodaikanal-Trip-Map.html` · http://localhost:8765/Kodaikanal-Trip-Map.html
@@ -16,9 +16,9 @@
 ### ✓ YES — included in this plan
 
 - **Car:** Innova for the full trip — leave home Dec 24 night 9:00, return Dec 26 night.
-- **Places on Dec 25:** Silver Cascade Falls, Green Valley, Pillar Rocks, Guna viewpoint, Moir Point, Bryant Park, Coaker's Walk, Kodai Lake, Kurinji Temple & Park.
-- **Places on Dec 26:** Poombarai village, Kookal Lake, Mannavanur Lake, Sheep Farm, Meenakshi Temple (Madurai, evening), Tenkasi (night stop point).
-- **Vehicle money calculation:** car rent, extra km charge, diesel, toll and parking — about ₹16,481 in total (see table below).
+- **Places on Dec 25:** Silver Cascade Falls, Green Valley, Pillar Rocks, Guna viewpoint, Moir Point, Bryant Park, Coaker's Walk, Kodai Lake, Pepper Falls (Pallangi).
+- **Places on Dec 26:** Poombarai village, Kookal Lake, Mannavanur Lake, Sheep Farm, Poondi village, Meenakshi Temple (Madurai, evening), Tenkasi (night stop point).
+- **Vehicle money calculation:** car rent, extra km charge, diesel, toll and parking — about ₹17,491 in total (see table below).
 
 ### ✗ NO — not included (pay separately)
 
@@ -36,8 +36,8 @@
 
 Open the map and tap **“Your choices — tap to change”**:
 
-- **Poondi & Kilavarai extra villages:** Include (+44 km) or Remove (default).
-- **Berijam or villages:** Keep village farms (default), or Go Berijam instead (your car skips the 70 km village loop; Berijam local taxi money is separate).
+- **Kilavarai extra village:** Include (+13 km) or Remove (default). Poondi village is included in the main plan.
+- **Berijam or villages:** Keep village farms (default), or Go Berijam instead (your car skips the 101 km village loop incl. Poondi; Berijam local taxi money is separate).
 - **After Tenkasi:** Drive home on 26th night (default, 3 rental days), or Stop at Tenkasi (safer, 4 rental days — vehicle total becomes ~₹500 less).
 
 Every place card also has a **Remove this place** button, with **Bring back** to revert it. **Undo last change** and **Reset full plan** buttons restore earlier decisions. Distance, rental days, diesel litres and vehicle money in the “Vehicle money only” section update automatically with every change.
@@ -54,19 +54,19 @@ Every place card also has a **Remove this place** button, with **Bring back** to
 
 ## Transportation expenses only — 7 persons, group total
 
-Diesel planning rate ₹102/L (TN ~₹101.12/L, Kerala ~₹103.42–103.76/L, Dec 2026 listings). At ~10 km/L: 806 km = 80.6 L ≈ ₹8,221.
+Diesel planning rate ₹102/L (TN ~₹101.12/L, Kerala ~₹103.42–103.76/L, Dec 2026 listings). At ~10 km/L: 856 km = 85.6 L ≈ ₹8,731.
 
 | Head | Return night 26 Dec (3 rental days) | Safer: halt Tenkasi, return 27 Dec (4 rental days) |
 |---|---:|---:|
 | Base rent | 3 × ₹1,500 = ₹4,500 | 4 × ₹1,500 = ₹6,000 |
-| Extra km | (806 − 600) × ₹10 = ₹2,060 | (806 − 800) × ₹10 = ₹60 |
-| **Rent + extra-km** | **₹6,560** | **₹6,060** |
-| Diesel @10 km/L, ₹102/L (80.6 L) | ₹8,221 | ₹8,221 |
+| Extra km | (856 − 600) × ₹10 = ₹2,560 | (856 − 800) × ₹10 = ₹560 |
+| **Rent + extra-km** | **₹7,060** | **₹6,560** |
+| Diesel @10 km/L, ₹102/L (85.6 L) | ₹8,731 | ₹8,731 |
 | Toll allowance (FASTag, all NH legs) | ₹1,200 | ₹1,200 |
 | Parking allowance | ₹500 | ₹500 |
-| **Transportation total** | **≈ ₹16,481** | **≈ ₹15,981** |
+| **Transportation total** | **≈ ₹17,491** | **≈ ₹16,991** |
 
-Sensitivity (diesel): @9 km/L fuel ≈ ₹9,135 (+₹914) · @11 km/L ≈ ₹7,470 (−₹751). Full Route 5 with Poondi+Kilavarai (+44 km, 850 km, return 26th): rent+extra ₹7,000 (3 days) + diesel ₹8,670 ≈ ₹17,370 before tolls/parking.
+Sensitivity (diesel): @9 km/L fuel ≈ ₹9,701 (+₹970) · @11 km/L ≈ ₹7,939 (−₹792). Adding Kilavarai (+13 km, 869 km, return 26th): rent+extra ₹7,190 (3 days) + diesel ₹8,864 ≈ ₹18,754 including tolls/parking allowance.
 
 **Fuel plan (10 km/L):** 24th night Home→Theni ~181 km ≈ 18 L · 25th Theni→Kodai + local ~102 km ≈ 10 L · 26th villages→Madurai→Tenkasi→home ~523 km ≈ 52 L. Day-2 distance needs a near-full tank: **fill at Kodaikanal (morning), Batlagundu/Madurai (afternoon), Rajapalayam (evening)**. Top up at Theni before the ghat on Day 1.
 
@@ -96,7 +96,7 @@ Sensitivity (diesel): @9 km/L fuel ≈ ₹9,135 (+₹914) · @11 km/L ≈ ₹7,4
 | 10:30 | Bryant Park |
 | 11:30 | Coaker's Walk — late-morning is the clearest window in December; if misted out, shorten and move on |
 | Afternoon | Kodai Lake shore walk (boating optional, personal expense) |
-| ~16:30 | Kurinji Andavar Temple + Chettiyar Park opposite (same stop) for evening light |
+| ~14:30 | Pepper Falls (Pallangi village) — 22 km round trip from Kodai Lake, then jeep/guide + 1–2 hr forest walk to the falls (visiting closes 16:30). Book a local jeep safari in Kodai town in advance; stones are slippery. Skip if the group is tired from the night drive |
 | Evening | Night halt Kodaikanal. Fill diesel in town if the tank dropped during local running |
 
 *If the night drive slips by >1 hr, drop Bryant Park or Guna viewpoint — protect the 26 Dec hard deadline below.*
@@ -109,7 +109,7 @@ Sensitivity (diesel): @9 km/L fuel ≈ ₹9,135 (+₹914) · @11 km/L ≈ ₹7,4
 | 06:45 | Poombarai village & viewpoint (20–30 min) |
 | 07:45 | Kookal Lake (20–30 min) |
 | 09:15 | Mannavanur Lake + Sheep Farm (60–75 min total) |
-| 10:45 | Decision point: optional Poondi → Kilavarai extension **only** if back in Kodai town by ~11:30 is certain — default for this group: **skip** |
+| ~10:45 | Poondi village (20 min, included in main plan). Decision point: Kilavarai extension **only** if back in Kodai town by ~11:30 is certain — default for this group: **skip** |
 | 11:30 | **Depart Kodaikanal** (checkout already done) via Batlagundu ghat (daylight descent) |
 | ~14:30 | Arrive Madurai. Diesel top-up if needed |
 | 16:00–17:15 | Meenakshi Amman Temple — evening session (opens 16:00; midday closure 12:30–16:00). Phones to lockers |
@@ -125,7 +125,8 @@ Sensitivity (diesel): @9 km/L fuel ≈ ₹9,135 (+₹914) · @11 km/L ≈ ₹7,4
 ### Route trim decisions carried into this plan
 
 - **Removed:** Shenbaganur Museum; Vattakanal village and Silent Valley as standalone stops.
-- **Route 5 core only:** Poombarai → Kookal → Mannavanur (70 km). Poondi+Kilavarai (+44 km) optional extension only.
+- **Route 5 core:** Poombarai → Kookal → Mannavanur → Poondi (101 km). Kilavarai (+13 km) optional extension only.
+- **Kurinji Temple:** removed by your decision (also frees the evening slot now used for Pepper Falls).
 - **Berijam Lake (Route 4):** alternative swap only — forest permit (morning issue), local Kodaikanal taxi required (outside vehicles not permitted), replaces Route 5. Berijam local-hire charges are not in the transportation table above; obtain a Kodai town quote if chosen.
 
 ### Vehicle safety — 2015 Innova, 7 persons, night + ghat driving
@@ -138,4 +139,4 @@ Sensitivity (diesel): @9 km/L fuel ≈ ₹9,135 (+₹914) · @11 km/L ≈ ₹7,4
 
 ## Sources
 
-Distances cross-checked with OSRM road routing over OpenStreetMap (Home→Theni 181 km, Theni→Kodai 87 km, Kodai→Madurai 129 km, Madurai→Tenkasi 156 km via NH744, Tenkasi→home 129 km, Route 5 short loop 70 km, Route 3 sprint 39 km). Timings/rules: TN Tourism, Kodai Tourism guides, Kodaikanal Wildlife Sanctuary (Berijam permit/local-vehicle rule), Mannavanur guides. Diesel Dec 2026: NDTV fuel listings (TN ₹101.12/L, Kerala ₹103.42/L), India Today (Kerala ₹103.76/L). Toll/parking figures are allowances — actual FASTag spend varies by plaza and route.
+Distances cross-checked with OSRM road routing over OpenStreetMap (Home→Theni 181 km, Theni→Kodai 87 km, Kodai→Madurai 129 km, Madurai→Tenkasi 156 km via NH744, Tenkasi→home 129 km, Route 5 loop with Poondi 101 km, Route 3 sprint 39 km, Kodai Lake→Pallangi (Pepper Falls) round trip 22.5 km). Timings/rules: TN Tourism, Kodai Tourism guides, Kodaikanal Wildlife Sanctuary (Berijam permit/local-vehicle rule), Mannavanur guides. Diesel Dec 2026: NDTV fuel listings (TN ₹101.12/L, Kerala ₹103.42/L), India Today (Kerala ₹103.76/L). Toll/parking figures are allowances — actual FASTag spend varies by plaza and route.
