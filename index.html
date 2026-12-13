@@ -925,12 +925,10 @@ if(window.innerWidth<900){ document.getElementById('secTips').removeAttribute('o
      if(state.poondi && !state.berijam){ extMarkers[p[0]].addTo(map); extCards[p[0]].classList.remove('hiddenCard'); }
      else { map.removeLayer(extMarkers[p[0]]); extCards[p[0]].classList.add('hiddenCard'); }
    });
-   map.removeLayer(extLine); try{
-      if(window.__lineHome)window.__lineHome.setStyle(state.halt?{color:'#888888',dashArray:'3 8'}:{color:'#c0392b',dashArray:'9 7'});
-      if(window.__arrowGroups&&window.__arrowGroups.home){window.__arrowGroups.home.clearLayers(); arrowsFor(ROUTES.home,state.halt?'#888888':'#c0392b',5).forEach(function(m){window.__arrowGroups.home.addLayer(m);});}
-      var roadPts=removed.has('madurai')?ROUTES.roadWithout:ROUTES.roadWith;
-      if(window.__lineDay2&&roadPts){window.__lineDay2.setLatLngs(roadPts); if(window.__arrowGroups&&window.__arrowGroups.road){window.__arrowGroups.road.clearLayers(); arrowsFor(roadPts,'#d97c06',6).forEach(function(m){window.__arrowGroups.road.addLayer(m);});}}
-     }catch(e){}
+   map.removeLayer(extLine); try{ var roadPts=removed.has('madurai')?ROUTES.roadWithout:ROUTES.roadWith; if(window.__lineDay2&&roadPts)window.__lineDay2.setLatLngs(roadPts); }catch(e){}
+     try{ if(window.__arrowGroups&&window.__arrowGroups.road){window.__arrowGroups.road.clearLayers(); arrowsFor(roadPts,'#d97c06',6).forEach(function(m){window.__arrowGroups.road.addLayer(m);});} }catch(e){}
+     try{ if(window.__lineHome)window.__lineHome.setStyle(state.halt?{color:'#888888',dashArray:'3 8'}:{color:'#c0392b',dashArray:'9 7'}); }catch(e){}
+     try{ if(window.__arrowGroups&&window.__arrowGroups.home){window.__arrowGroups.home.clearLayers(); arrowsFor(ROUTES.home,state.halt?'#888888':'#c0392b',5).forEach(function(m){window.__arrowGroups.home.addLayer(m);});} }catch(e){}
    if(removed.has('pepper')) map.removeLayer(pepperLine); else pepperLine.addTo(map);
    // removed places
    var removedKm=0, removedMins=0;
@@ -1008,13 +1006,13 @@ if(window.innerWidth<900){ document.getElementById('secTips').removeAttribute('o
     ];
   }
   function sample(ptsLonLat,step){ var out=[]; for(var i=0;i<ptsLonLat.length;i+=step){ out.push([ptsLonLat[i][1],ptsLonLat[i][0]]); } var last=ptsLonLat[ptsLonLat.length-1]; var tail=[last[1],last[0]]; if(out.length&& (out[out.length-1][0]!=tail[0]||out[out.length-1][1]!=tail[1])) out.push(tail); return out; }
-  function updateRoutes(){
+  function updateRoutes(expectedSeq){
     if(typeof fetch!=='function') return;
-    var mySeq=++seq;
+    var mySeq=(typeof expectedSeq==='number'?expectedSeq:++seq);
     var legs=legsDef().filter(function(l){return l.pts.length>=2;});
     var jobs=legs.map(function(leg){
       var url='https://router.project-osrm.org/route/v1/driving/'+leg.pts.map(function(c){return c[0]+','+c[1];}).join(';')+'?overview=full&geometries=geojson';
-      return fetch(url).then(function(r){return r.json();}).then(function(j){
+      var _ctrl=(typeof AbortController!=='undefined')?new AbortController():null; var _t=_ctrl?setTimeout(function(){try{_ctrl.abort();}catch(e){}},8000):null; return fetch(url,_ctrl?{signal:_ctrl.signal}:undefined).then(function(r){if(_t)clearTimeout(_t); return r.json();}).then(function(j){
         var rt=j && j.routes && j.routes[0]; if(!rt) throw new Error('no route');
         var res={leg:leg, km:rt.distance/1000, pts:rt.geometry.coordinates};
         if(mySeq!==seq) return res;
@@ -1030,7 +1028,7 @@ if(window.innerWidth<900){ document.getElementById('secTips').removeAttribute('o
       if(results.some(function(r){return r.failed;})) return;
       var cn=document.getElementById('changeNote'); if(cn && cn.textContent.indexOf('another phone')<0) cn.textContent='Route map updated for your choices.'; }).catch(function(){});
   }
-  window.__scheduleRoutes=function(){ clearTimeout(timer); timer=setTimeout(updateRoutes,250); };
+  window.__scheduleRoutes=function(){ seq++; clearTimeout(timer); var s=seq; timer=setTimeout(function(){updateRoutes(s);},250); };
   updateRoutes();
  }catch(e){ /* route updating is optional: fallback route + money stay in place */ }
 })();
@@ -1043,12 +1041,12 @@ if(window.innerWidth<900){ document.getElementById('secTips').removeAttribute('o
   var ENDPOINT='https://api.restful-api.dev/objects/ff808181a2289a8e01a26f0735cf12c9';
   var clientId=null;
   try{ clientId=sessionStorage.getItem('kodaiClientId'); if(!clientId){ clientId='c'+Math.random().toString(36).slice(2,10); sessionStorage.setItem('kodaiClientId',clientId); } }catch(e){ clientId='c'+Math.random().toString(36).slice(2,10); }
-  var applyingRemote=false, lastUpdated=0, localChangedAt=0, pushTimer=null;
+  var applyingRemote=false, dirty=false, lastServerTs=0, pushTimer=null;
   function localState(){
     var st=window.__getState?window.__getState():{poondi:false,berijam:false,halt:false};
     return {poondi:!!st.poondi,berijam:!!st.berijam,halt:!!st.halt,removed:window.__removed?Array.from(window.__removed):[]};
   }
-  function saveLocal(s,ts){ try{localStorage.setItem('kodaiTripStateV1',JSON.stringify(Object.assign({},s,{updatedAt:ts||Date.now()})));}catch(e){} }
+  function saveLocal(s){ try{localStorage.setItem('kodaiTripStateV1',JSON.stringify(Object.assign({},s,{savedAt:Date.now()})));}catch(e){} }
   function applyState(s,note){
     if(!s||!window.__getState) return;
     applyingRemote=true;
@@ -1060,46 +1058,43 @@ if(window.innerWidth<900){ document.getElementById('secTips').removeAttribute('o
   }
   function pushNow(){
     if(applyingRemote) return;
-    var s=localState(); var ts=Date.now();
-    var payload={name:'kodai-trip-25-26dec-state',data:Object.assign({},s,{updatedAt:ts,clientId:clientId})};
-    saveLocal(s,ts);
+    var s=localState();
+    var payload={name:'kodai-trip-25-26dec-state',data:Object.assign({},s,{updatedAt:Date.now(),clientId:clientId})};
+    saveLocal(s);
     fetch(ENDPOINT,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
       .then(function(r){return r.json();})
-      .then(function(j){ if(j&&(j.updatedAt||(j.data&&j.data.updatedAt))) lastUpdated=j.updatedAt||j.data.updatedAt; })
-      .catch(function(){});
+      .then(function(j){ dirty=false; if(j&&j.updatedAt) lastServerTs=j.updatedAt; })
+      .catch(function(){ clearTimeout(pushTimer); pushTimer=setTimeout(pushNow,5000); });
   }
-  function schedulePush(){ if(applyingRemote) return; localChangedAt=Date.now(); clearTimeout(pushTimer); pushTimer=setTimeout(pushNow,600); }
+  function schedulePush(){ if(applyingRemote) return; dirty=true; saveLocal(localState()); clearTimeout(pushTimer); pushTimer=setTimeout(pushNow,600); }
   document.addEventListener('click',function(e){
     var t=e.target;
     if(t.closest && (t.closest('.choice')||t.closest('.removePlace')||t.id==='undoBtn'||t.id==='resetBtn')) schedulePush();
   },true);
   function pull(){
+    if(dirty) return Promise.resolve();
     return fetch(ENDPOINT).then(function(r){return r.ok?r.json():null;}).then(function(j){
       if(!j||!j.data) return;
-      var d=j.data;
-      if(d.clientId===clientId){ lastUpdated=Math.max(lastUpdated,d.updatedAt||0); return; }
-      if((d.updatedAt||0)>lastUpdated && (d.updatedAt||0)>localChangedAt){
-        applyState(d,'Updated from another phone/computer. (Shared plan)');
-        lastUpdated=d.updatedAt||0; saveLocal(d,lastUpdated);
+      var serverTs=j.updatedAt||0;
+      if(j.data.clientId===clientId){ if(serverTs)lastServerTs=Math.max(lastServerTs,serverTs); return; }
+      if(serverTs && serverTs>lastServerTs){
+        applyState(j.data,'Updated from another phone/computer. (Shared plan)');
+        lastServerTs=serverTs; saveLocal(j.data);
       }
     }).catch(function(){});
   }
   window.__syncPull=pull;
-  // 1) choices in the link itself (#s=...) win first
   var hashState=null;
   try{
     var m=location.hash.match(/#s=([A-Za-z0-9%_-]+)/);
     if(m){ hashState=JSON.parse(atob(decodeURIComponent(m[1]).replace(/-/g,'+').replace(/_/g,'/'))); }
   }catch(e){}
-  if(hashState){ applyState(hashState,'Choices loaded from the shared link.'); lastUpdated=hashState.updatedAt||0; localChangedAt=Date.now(); schedulePush(); }
+  if(hashState){ applyState(hashState,'Choices loaded from the shared link.'); dirty=true; schedulePush(); }
   else{
-    // 2) choices saved on this device
-    try{
-      var saved=JSON.parse(localStorage.getItem('kodaiTripStateV1')||'null');
-      if(saved){ applyState(saved,'Your saved choices on this phone.'); lastUpdated=saved.updatedAt||0; localChangedAt=saved.updatedAt||0; }
-    }catch(e){}
+    var saved=null;
+    try{ saved=JSON.parse(localStorage.getItem('kodaiTripStateV1')||'null'); }catch(e){}
+    if(saved){ applyState(saved,'Your saved choices on this phone.'); dirty=true; schedulePush(); }
   }
-  // 3) shared online state (single source of truth) + polling
   pull();
   setInterval(pull,15000);
   var shareBtn=document.getElementById('shareBtn');
